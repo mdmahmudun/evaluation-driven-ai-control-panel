@@ -1,0 +1,8 @@
+{
+  "name": "llm_eval",
+  "task": "llm",
+  "version": "v1",
+  "split": "golden",
+  "source": "kaggle",
+  "rows": 10
+}
