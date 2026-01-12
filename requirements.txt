@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+streamlit
+pydantic
+mlflow
+dagshub
+openai
+pandas
+numpy
+scikit-learn
+pyyaml
+tqdm
