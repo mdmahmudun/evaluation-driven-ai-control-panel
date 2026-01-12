@@ -1,0 +1,48 @@
+{
+  "run_timestamp": "2026-01-12T20:38:57.507827",
+  "dataset": {
+    "path": "datasets\\ci\\llm_v1\\data.csv",
+    "rows": 5,
+    "columns": [
+      "id",
+      "question",
+      "context",
+      "expected_answer"
+    ]
+  },
+  "model": {
+    "name": "stub-model",
+    "version": "v0"
+  },
+  "gates": [
+    {
+      "index": 0,
+      "passed": true,
+      "reason": null
+    },
+    {
+      "index": 1,
+      "passed": true,
+      "reason": null
+    },
+    {
+      "index": 2,
+      "passed": true,
+      "reason": null
+    },
+    {
+      "index": 3,
+      "passed": true,
+      "reason": null
+    },
+    {
+      "index": 4,
+      "passed": true,
+      "reason": null
+    }
+  ],
+  "metrics": {
+    "num_samples": 5
+  },
+  "final_status": "PASS"
+}
