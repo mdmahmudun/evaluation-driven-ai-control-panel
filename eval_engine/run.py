@@ -11,6 +11,8 @@ def main():
     task_type = "llm"
 
     dataset = load_dataset(dataset_path)
+    assert len(dataset["data"]) <= 20, "CI dataset too large for LLM eval"
+
     outputs = run_inference(dataset["data"], task_type)
     gate_results, gates_passed = run_gates(outputs)
 
@@ -19,9 +21,7 @@ def main():
     }
 
     status = "PASS" if gates_passed else "FAIL"
-    if status == "FAIL":
-        print("Evaluation failed due to gate violations")
-        exit(1)
+    
 
 
     report = build_report(
@@ -44,6 +44,9 @@ def main():
     end_run()
 
     print("Evaluation completed successfully")
+    if status == "FAIL":
+        print("Evaluation failed due to gate violations")
+        exit(1)
     
 
 
