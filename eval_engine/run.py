@@ -12,13 +12,17 @@ def main():
 
     dataset = load_dataset(dataset_path)
     outputs = run_inference(dataset["data"], task_type)
-    gate_results = run_gates(outputs)
+    gate_results, gates_passed = run_gates(outputs)
 
     metrics = {
         "num_samples": dataset["meta"]["rows"]
     }
 
-    status = "PASS"
+    status = "PASS" if gates_passed else "FAIL"
+    if status == "FAIL":
+        print("Evaluation failed due to gate violations")
+        exit(1)
+
 
     report = build_report(
         dataset_meta=dataset["meta"],
@@ -40,6 +44,8 @@ def main():
     end_run()
 
     print("Evaluation completed successfully")
+    
+
 
 if __name__ == "__main__":
     main()
