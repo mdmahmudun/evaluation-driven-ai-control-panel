@@ -1,5 +1,5 @@
 {
-  "run_timestamp": "2026-01-12T21:10:18.694892",
+  "run_timestamp": "2026-01-13T06:41:47.541071",
   "dataset": {
     "path": "datasets\\ci\\llm_v1\\data.csv",
     "rows": 5,
@@ -11,7 +11,7 @@
     ]
   },
   "model": {
-    "name": "stub-model",
+    "name": "gpt4-o",
     "version": "v0"
   },
   "gates": [
@@ -42,7 +42,14 @@
     }
   ],
   "metrics": {
-    "num_samples": 5
+    "num_samples": 5,
+    "faithfulness_avg": 0.8
   },
-  "final_status": "PASS"
+  "final_status": "FAIL",
+  "llm_failures": [
+    {
+      "index": 1,
+      "score": 0
+    }
+  ]
 }
